@@ -38,12 +38,12 @@ import (
 // The labels are token-level constrained to the set we pass, so the answer is
 // always one of them: a hallucinated label is impossible by construction, and
 // this cartridge does not have to defend against one.
-const classifyCap = `cap:classify;constrained;in="media:enc=utf8;plain-text";language=en;out="media:enc=utf8;fmt=json;record;semantic-judgment"`
+const classifyCap = `cap:classify;constrained;in="media:enc=utf8;text=prose";language=en;out="media:enc=utf8;fmt=json;record;semantic-judgment"`
 
 // The item being classified, and the allowed labels — both addressed by MEDIA
 // URN, which is how a peer call names its arguments.
 const (
-	classifyItemMedia   = "media:enc=utf8;plain-text"
+	classifyItemMedia   = "media:enc=utf8;text=prose"
 	classifyLabelsMedia = "media:enc=utf8;label-set"
 	labels              = "positive,neutral,negative"
 )
