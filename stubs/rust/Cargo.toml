@@ -1,6 +1,6 @@
 [package]
 name = "__CARTRIDGE_NAME__"
-version = "1.248.2681"
+version = "1.249.2698"
 edition = "2021"
 
 [dependencies]
