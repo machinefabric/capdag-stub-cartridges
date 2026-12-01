@@ -1,6 +1,6 @@
 // __CARTRIDGE_NAME__ — a CapDAG cartridge (Swift), scaffolded by `capdag dev new`.
 //
-// Reads UTF-8 text on stdin and emits a single tag word: `positive`,
+// Reads prose on stdin and emits a label set of one label: `positive`,
 // `neutral`, or `negative`.
 //
 // The judgment is made by a REAL model: this cartridge does no inference
@@ -98,11 +98,12 @@ struct TagOp: Op, Sendable {
     }
 }
 
-// --- URN + manifest. Media/cap URNs are seeded from the project name so they -
-//     are unique per project and never collide with the published fabric. -----
+// --- URN + manifest. The cap URN is seeded from the project name, so it is ----
+//     unique per project; the types it names are the fabric's: a type a -------
+//     cartridge names is published in the fabric first. ----------------------
 
-let inMedia = "media:enc=utf8;__CARTRIDGE_NAME__-input"
-let outMedia = "media:enc=utf8;__CARTRIDGE_NAME__-tag"
+let inMedia = "media:enc=utf8;text=prose"
+let outMedia = "media:enc=utf8;label-set"
 
 /// Build the cap URN ONCE via the builder, so the string we register with
 /// matches the runtime's canonical (alphabetically-sorted) byte form.
@@ -147,7 +148,7 @@ func buildManifest() -> Manifest {
             CapOutput(
                 mediaUrn: outMedia,
                 name: "tag",
-                outputDescription: "One of the literal strings 'positive', 'neutral', or 'negative'."
+                outputDescription: "A label set of one label: 'positive', 'neutral' or 'negative'."
             )
         ],
         // The fabric dim the `language=en` tag comes from, and the value chosen
@@ -161,7 +162,7 @@ func buildManifest() -> Manifest {
 
     return Manifest(
         name: "__CARTRIDGE_NAME__",
-        version: "1.248.2681",
+        version: "1.249.2693",
         channel: "nightly",   // 'nightly' or 'release'; nightly for dev.
         registryURL: nil,     // nil => dev cartridge (installed locally).
         description: "Classify a piece of text as positive, neutral, or negative.",
