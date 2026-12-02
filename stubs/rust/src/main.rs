@@ -1,6 +1,6 @@
 //! __CARTRIDGE_NAME__ — a CapDAG cartridge (Rust), scaffolded by `capdag dev new`.
 //!
-//! Reads UTF-8 text on stdin and emits a single tag word: `positive`,
+//! Reads prose on stdin and emits a label set of one label: `positive`,
 //! `neutral`, or `negative`.
 //!
 //! The judgment is made by a REAL model: this cartridge does no inference
@@ -126,11 +126,12 @@ impl Op<()> for TagOp {
     }
 }
 
-// --- URN + manifest. Media/cap URNs are seeded from the project name so they -
-//     are unique per project and never collide with the published fabric. -----
+// --- URN + manifest. The cap URN is seeded from the project name, so it is ----
+//     unique per project; the types it names are the fabric's: a type a -------
+//     cartridge names is published in the fabric first. ----------------------
 
-const IN_MEDIA: &str = "media:enc=utf8;__CARTRIDGE_NAME__-input";
-const OUT_MEDIA: &str = "media:enc=utf8;__CARTRIDGE_NAME__-tag";
+const IN_MEDIA: &str = "media:enc=utf8;text=prose";
+const OUT_MEDIA: &str = "media:enc=utf8;label-set";
 
 /// Build the cap URN ONCE via the builder, so the string we register with
 /// matches the runtime's canonical (alphabetically-sorted) byte form.
@@ -176,7 +177,7 @@ fn build_manifest() -> CapManifest {
     cap.add_output(CapOutput::new(
         OUT_MEDIA,
         "tag",
-        "One of the literal strings 'positive', 'neutral', or 'negative'.",
+        "A label set of one label: 'positive', 'neutral' or 'negative'.",
     ));
 
     // Every cartridge advertises CAP_IDENTITY; the runtime auto-registers its handler.
