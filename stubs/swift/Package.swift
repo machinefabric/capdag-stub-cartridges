@@ -8,7 +8,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/machinefabric/capdag-objc.git", from: "1.790.28"),
-        .package(url: "https://github.com/jowharshamshiri/ops-objc.git", from: "1.21.5"),
+        .package(url: "https://github.com/jowharshamshiri/ops-objc.git", from: "1.22.17"),
     ],
     targets: [
         .executableTarget(
