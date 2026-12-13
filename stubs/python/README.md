@@ -6,8 +6,11 @@ stdin and emits `positive`, `neutral`, or `negative`.
 ## Develop
 
 ```bash
-# 1. Install capdag (the cartridge runtime) so `cartridge.py` can import it:
-pip install capdag
+# 1. Make the project's own environment, and install capdag (the cartridge
+#    runtime) into it. On Windows: python -m venv .venv, then
+#    .venv\Scripts\python -m pip install capdag
+python3 -m venv .venv
+.venv/bin/python -m pip install capdag
 
 # 2. Install this cartridge under the local `dev` slug:
 capdag dev install
@@ -19,6 +22,15 @@ echo "I love this" | capdag run '[in -> __CARTRIDGE_NAME__ -> out]' -
 # 4. Edit the labels or the peer cap in cartridge.py, then re-run step 2:
 capdag dev install
 ```
+
+## Its environment
+
+The cartridge runs on the Python of `.venv`, the project's own environment,
+which is where capdag is installed. `capdag dev install` reads the cartridge's
+manifest with that interpreter, and installs an entry that starts it on the
+cartridge, so the cartridge runs the same from any shell, with no environment
+activated. Keep `.venv` where it is while the cartridge is installed; after
+you add a package to it, nothing needs reinstalling.
 
 ## It needs the host
 

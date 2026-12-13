@@ -258,8 +258,10 @@ runtime_hint() {
     contract '
 import json,sys
 c=json.load(open(sys.argv[1]))
-r=c["languages"][sys.argv[2]]["runtime"]
-print("        runtime: %s from %s — install: %s" % (r["package"], r["registry"], r["install"]))' "$lang"
+l=c["languages"][sys.argv[2]]
+r=l["runtime"]
+setup=l["setup"]["windows" if sys.platform == "win32" else "unix"]
+print("        runtime: %s from %s — %s" % (r["package"], r["registry"], "set up with: " + "; ".join(setup) if setup else "the build resolves it"))' "$lang"
 }
 
 for lang in "${LANGUAGES[@]}"; do

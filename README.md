@@ -3,7 +3,8 @@
 The canonical cartridge stubs `capdag dev new` scaffolds, in every language capdag
 supports — one source of truth that all five capdag implementations reproduce.
 
-`capdag dev new <path> --lang <language>` must write the same project whichever capdag
+`capdag dev new <path> --lang <language>` must write the same project, and print the
+same next steps, whichever capdag
 binary you run it from. A stub kept privately inside each implementation would
 drift the moment one of them was edited, and the drift would be invisible: five
 CLIs each producing a slightly different "canonical" starting point. So the
@@ -17,10 +18,24 @@ takes. Per language it declares:
 
 | field | meaning |
 |---|---|
+| `display` | the language's name, as `capdag dev new` says it and offers it when `--lang` is left out |
 | `entry` | the executable the host launches (rendered, so a compiled entry can be named after the project) |
+| `venv` | the project's own environment the entry runs on (`.venv` for Python), or `null` for a compiled entry |
+| `setup` | commands, by platform (`unix`, `windows`), that make the project's environment and install the runtime package into it — empty for a compiled language, whose build resolves it |
 | `build` | commands that turn the sources into `entry` — empty for interpreted languages |
-| `runtime` | the cartridge runtime package the stub imports, and how to install it |
+| `runtime` | the cartridge runtime package the stub imports: its `registry` and `package` |
 | `files` | `source` in this repo → `dest` in the scaffolded project, plus the executable bit |
+
+At the top, `next` holds the steps every language ends with: `capdag dev
+install`, then a run of the stub's cap. After making a project, `capdag dev new`
+prints `cd <path>`, the language's `setup` for the platform it runs on, its
+`build`, then `next`: each a command a person runs as printed.
+
+For a language with a `venv`, `capdag dev install` refuses a project whose
+environment is not made, naming the `setup` that makes it, and installs an entry
+named after the cartridge that starts the stub's own entry on the environment's
+interpreter by its full path. The cartridge then runs from any shell, and from
+the apps, with nothing activated.
 
 Every occurrence of the `placeholder` (`__CARTRIDGE_NAME__`) in a file's
 **contents and in its `dest` and `entry`** is replaced with the project name.
@@ -62,7 +77,7 @@ nothing about the protocol. Media and cap URNs are seeded from the project name
 so a scaffolded cap can never collide with a published one.
 
 Because the judgment is delegated, a stub **needs the capdag host**: run it as
-`capdag run <name>`, not by executing the built entry directly. Run directly it
+`capdag run '[in -> <name> -> out]' -`, not by executing the built entry directly. Run directly it
 reaches its handler and then fails there, honestly, on the unroutable peer
 call.
 
