@@ -259,7 +259,8 @@ runtime_hint() {
 import json,sys
 c=json.load(open(sys.argv[1]))
 r=c["languages"][sys.argv[2]]["runtime"]
-print("        runtime: %s from %s — install: %s" % (r["package"], r["registry"], r["install"]))' "$lang"
+setup=c["languages"][sys.argv[2]]["setup"]["unix"]
+print("        runtime: %s from %s — installed by %s" % (r["package"], r["registry"], "; ".join(setup) if setup else "the build"))' "$lang"
 }
 
 for lang in "${LANGUAGES[@]}"; do
