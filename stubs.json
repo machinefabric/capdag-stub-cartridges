@@ -1,15 +1,25 @@
 {
-  "contract_version": 1,
+  "contract_version": 2,
   "placeholder": "__CARTRIDGE_NAME__",
   "languages": {
     "python": {
       "display": "Python",
       "entry": "cartridge.py",
+      "$comment_setup": [
+        "The runtime goes in the project's own venv, made and used without",
+        "activating it: a system Python refuses `pip install` (PEP 668), and an",
+        "activated venv would put capdag-py's own `capdag` script ahead of the",
+        "capdag that runs these steps. `capdag dev install` records the venv's",
+        "interpreter, and every host starts the cartridge under it."
+      ],
+      "setup": {
+        "unix": ["python3 -m venv .venv", ".venv/bin/python -m pip install capdag"],
+        "windows": ["python -m venv .venv", ".venv\\Scripts\\python -m pip install capdag"]
+      },
       "build": [],
       "runtime": {
         "registry": "PyPI",
-        "package": "capdag",
-        "install": "pip install capdag"
+        "package": "capdag"
       },
       "files": [
         { "source": "stubs/python/cartridge.py", "dest": "cartridge.py", "executable": true },
@@ -27,11 +37,11 @@
         "command this file documents then did not produce the entry it names."
       ],
       "entry": "target/release/__CARTRIDGE_NAME__",
+      "setup": { "unix": [], "windows": [] },
       "build": ["cargo build --release --target-dir target"],
       "runtime": {
         "registry": "git tag",
-        "package": "capdag",
-        "install": "cargo build (the dependency is declared in Cargo.toml)"
+        "package": "capdag"
       },
       "files": [
         { "source": "stubs/rust/src/main.rs", "dest": "src/main.rs", "executable": false },
@@ -52,11 +62,11 @@
       ],
       "display": "Go",
       "entry": "__CARTRIDGE_NAME__",
+      "setup": { "unix": [], "windows": [] },
       "build": ["go mod tidy", "go build -buildvcs=false -o __CARTRIDGE_NAME__ ."],
       "runtime": {
         "registry": "git tag",
-        "package": "github.com/machinefabric/capdag-go",
-        "install": "go mod tidy"
+        "package": "github.com/machinefabric/capdag-go"
       },
       "files": [
         { "source": "stubs/go/cartridge.go", "dest": "cartridge.go", "executable": false },
@@ -68,11 +78,11 @@
     "swift": {
       "display": "Swift",
       "entry": ".build/release/__CARTRIDGE_NAME__",
+      "setup": { "unix": [], "windows": [] },
       "build": ["swift build -c release"],
       "runtime": {
         "registry": "git tag",
-        "package": "capdag-objc",
-        "install": "swift build (the dependency is declared in Package.swift)"
+        "package": "capdag-objc"
       },
       "files": [
         { "source": "stubs/swift/Sources/main.swift", "dest": "Sources/main.swift", "executable": false },

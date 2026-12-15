@@ -18,9 +18,15 @@ takes. Per language it declares:
 | field | meaning |
 |---|---|
 | `entry` | the executable the host launches (rendered, so a compiled entry can be named after the project) |
+| `setup` | commands run in the project before `build`, under `unix` and `windows`: what installs the runtime the stub imports where the build does not — empty when the build fetches it |
 | `build` | commands that turn the sources into `entry` — empty for interpreted languages |
-| `runtime` | the cartridge runtime package the stub imports, and how to install it |
+| `runtime` | the cartridge runtime package the stub imports, and where it is published |
 | `files` | `source` in this repo → `dest` in the scaffolded project, plus the executable bit |
+
+`capdag dev new` prints `setup` for its platform, then `build`, as the
+project's next steps. A Python project's runtime goes in the project's own
+venv (`.venv`), used without activating it; `capdag dev install` records the
+venv's interpreter, and every host starts the cartridge under it.
 
 Every occurrence of the `placeholder` (`__CARTRIDGE_NAME__`) in a file's
 **contents and in its `dest` and `entry`** is replaced with the project name.
