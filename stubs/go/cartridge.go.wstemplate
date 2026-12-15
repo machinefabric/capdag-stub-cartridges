@@ -59,10 +59,9 @@ func (op *TagOp) Perform(req *bifaci.Request) error {
 		return err
 	}
 
+	// One value answers: the output stream starts, bounded, when it is
+	// emitted. Progress forwarded before then goes out beside it.
 	output := req.Output()
-	if err := output.StartUnbounded(false); err != nil {
-		return err
-	}
 
 	// Ask the model cartridge. Arguments are addressed by media URN, not by
 	// position.
