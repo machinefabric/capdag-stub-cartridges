@@ -8,7 +8,7 @@ stdin and emits `positive`, `neutral`, or `negative`.
 ```bash
 # 1. Build the entry the host launches:
 go mod tidy
-go build -buildvcs=false -o __CARTRIDGE_NAME__ .
+go build -buildvcs=false .
 
 # 2. Install this cartridge under the local `dev` slug:
 capdag dev install
@@ -18,7 +18,7 @@ echo "I love this" | capdag run '[in -> __CARTRIDGE_NAME__ -> out]' -
 # => positive
 
 # 4. Edit the labels or the peer cap in cartridge.go, then re-run steps 1-2:
-go build -buildvcs=false -o __CARTRIDGE_NAME__ . && capdag dev install
+go build -buildvcs=false . && capdag dev install
 ```
 
 Unlike the Python cartridge, the entry here is a COMPILED binary, so an edit

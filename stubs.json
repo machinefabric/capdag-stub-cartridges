@@ -58,12 +58,16 @@
         "the build outright when the probe returns exit 128 rather than",
         "recording no VCS — so the command this file documents did not build",
         "the project this file creates. Nothing here wants the stamp: a",
-        "cartridge binary is identified by its content hash and its signature."
+        "cartridge binary is identified by its content hash and its signature.",
+        "",
+        "No -o: go names the program after the module, which is the entry, and",
+        "adds the .exe Windows needs. With -o it writes exactly the name given,",
+        "so on Windows the build made a file `capdag dev install` does not find."
       ],
       "display": "Go",
       "entry": "__CARTRIDGE_NAME__",
       "setup": { "unix": [], "windows": [] },
-      "build": ["go mod tidy", "go build -buildvcs=false -o __CARTRIDGE_NAME__ ."],
+      "build": ["go mod tidy", "go build -buildvcs=false ."],
       "runtime": {
         "registry": "git tag",
         "package": "github.com/machinefabric/capdag-go"
