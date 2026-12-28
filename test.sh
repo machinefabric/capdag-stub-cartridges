@@ -321,6 +321,13 @@ for lang in "${LANGUAGES[@]}"; do
         # rebuilding the system modules costs seconds against the minutes those
         # objects save.
         rm -rf "$STUB_SWIFT_CACHE"/*/*/ModuleCache "$STUB_SWIFT_CACHE"/*/*/*/ModuleCache
+        # SwiftPM's record of what it resolved is the other part. It names each
+        # binary dependency (lungo-swift's LungoRuntime.xcframework) by an
+        # absolute path through the project it was resolved in, and that project
+        # was a temp directory that is gone: `There is no XCFramework found at
+        # '…/tmp.ghtG…/.build/artifacts/…'`. Without the record SwiftPM resolves
+        # again, from the checkouts and objects it keeps beside it.
+        rm -f "$STUB_SWIFT_CACHE/workspace-state.json"
     fi
 
     build_failed=false
