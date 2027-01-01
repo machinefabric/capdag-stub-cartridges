@@ -22,9 +22,9 @@ fn manifest(name: &str) -> CapManifest {
     )
 }
 
-/// Print the manifest when asked for it, as every cartridge does; otherwise greet
-/// the host and give back what the cartridge reads from and writes to it.
-pub async fn greet(name: &str) -> (FrameReader<Stdin>, FrameWriter<Stdout>) {
+/// Print the manifest, and end, when asked for it, as every cartridge does. Gives
+/// it, and as it is said.
+pub fn print_manifest_when_asked(name: &str) -> (CapManifest, Vec<u8>) {
     let manifest = manifest(name);
     manifest.validate().expect("the manifest is sound");
     let said = serde_json::to_vec(&manifest).expect("a manifest is JSON");
@@ -32,6 +32,14 @@ pub async fn greet(name: &str) -> (FrameReader<Stdin>, FrameWriter<Stdout>) {
         println!("{}", String::from_utf8(said).expect("a manifest is text"));
         std::process::exit(0);
     }
+    (manifest, said)
+}
+
+/// Print the manifest when asked for it; otherwise greet the host and give back
+/// what the cartridge reads from and writes to it.
+#[allow(dead_code)] // One of the cartridges never greets.
+pub async fn greet(name: &str) -> (FrameReader<Stdin>, FrameWriter<Stdout>) {
+    let (manifest, said) = print_manifest_when_asked(name);
     let caps: Vec<CapUrn> = manifest.all_caps().into_iter().map(|cap| cap.urn.clone()).collect();
     let pools = PoolDeclarations::default().declared_states(&caps);
     let mut reader = FrameReader::new(tokio::io::stdin());
@@ -42,6 +50,7 @@ pub async fn greet(name: &str) -> (FrameReader<Stdin>, FrameWriter<Stdout>) {
 
 /// Answer the check the host makes when it starts the cartridge: a call of the
 /// identity, whose value `answer` turns into what is sent back.
+#[allow(dead_code)]
 pub async fn answer_check(
     reader: &mut FrameReader<Stdin>,
     writer: &mut FrameWriter<Stdout>,

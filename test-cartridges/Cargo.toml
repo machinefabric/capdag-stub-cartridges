@@ -1,8 +1,8 @@
-# A sound cartridge, and three that each go wrong in one way, for tests of
+# A sound cartridge, and four that each go wrong in one way, for tests of
 # whatever hosts cartridges. They are no starting points: `capdag dev new` writes none of them.
 [package]
 name = "capdag-test-cartridges"
-version = "1.269.2958"
+version = "1.270.2973"
 edition = "2021"
 license = "MIT"
 publish = false
@@ -20,6 +20,10 @@ path = "src/working.rs"
 [[bin]]
 name = "hangingcartridge"
 path = "src/hanging.rs"
+
+[[bin]]
+name = "silentcartridge"
+path = "src/silent.rs"
 
 [[bin]]
 name = "brokencartridge"
