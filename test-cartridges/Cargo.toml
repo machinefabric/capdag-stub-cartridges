@@ -1,0 +1,30 @@
+# A sound cartridge, and three that each go wrong in one way, for tests of
+# whatever hosts cartridges. They are no starting points: `capdag dev new` writes none of them.
+[package]
+name = "capdag-test-cartridges"
+version = "1.268.2936"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[dependencies]
+capdag = { git = "https://github.com/machinefabric/capdag-rs", tag = "v1.1274.735" }
+ciborium = "0.2"
+serde_json = "1.0"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "io-std", "io-util"] }
+
+[[bin]]
+name = "workingcartridge"
+path = "src/working.rs"
+
+[[bin]]
+name = "hangingcartridge"
+path = "src/hanging.rs"
+
+[[bin]]
+name = "brokencartridge"
+path = "src/broken.rs"
+
+[[bin]]
+name = "garblingcartridge"
+path = "src/garbling.rs"

@@ -94,6 +94,26 @@ A language belongs here once its cartridge runtime is installable by name. A
 stub whose `import` cannot be resolved is not a starting point, it is a broken
 project handed to someone on their first minute with the tool.
 
+## Cartridges for tests of hosts
+
+`test-cartridges/` is one Rust crate of four cartridges for tests of whatever
+hosts cartridges. None is a starting point, `stubs.json` names none, and `capdag
+dev new` writes none. Each greets its host as every cartridge does, so it is found
+and attached; what it does once it is started is its own:
+
+| Binary | What it does |
+|---|---|
+| `workingcartridge` | answers, and serves the published `join-prose` |
+| `brokencartridge` | ends, with exit code 3 and a line on stderr, at the check its host makes when it starts it |
+| `garblingcartridge` | answers that check with other bytes than it was sent |
+| `hangingcartridge` | passes that check, and never answers again |
+
+Each serves the identity. The last three serve
+`cap:in="media:void";<name>;out="media:void"` as well, which no fabric
+publishes.
+
+`cargo build --release` in the folder builds all four.
+
 ## Tests
 
 `./test.sh` renders every stub under a temporary name, builds it, runs its

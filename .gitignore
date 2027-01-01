@@ -7,3 +7,7 @@
 # Dependency cache for the stub builds when this repo is used standalone.
 # Under MachineFabric the caller points these at machinefabric/build instead.
 .build-cache/
+
+# A lock and build output of the test cartridges, which each build makes.
+test-cartridges/Cargo.lock
+test-cartridges/target/
