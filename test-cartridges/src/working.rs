@@ -3,7 +3,7 @@
 
 use capdag::{
     async_trait, identity_cap, ArgSource, Cap, CapArg, CapGroup, CapManifest, CapOutput, CapUrn, CartridgeChannel,
-    CartridgeRuntime, DryContext, Op, OpError, OpMetadata, OpResult, Request, WetContext, WET_KEY_REQUEST,
+    CartridgeRuntime, DryContext, MediaUrn, Op, OpError, OpMetadata, OpResult, Request, WetContext, WET_KEY_REQUEST,
 };
 
 const PROSE: &str = "media:enc=utf8;text=prose";
@@ -23,11 +23,13 @@ impl Op<()> for Join {
     async fn perform(&self, _dry: &mut DryContext, wet: &mut WetContext) -> OpResult<()> {
         let request = wet.get_required::<Request>(WET_KEY_REQUEST).map_err(failed)?;
         let mut input = request.take_input().map_err(failed)?;
+        let separator_urn = MediaUrn::from_string(SEPARATOR).map_err(failed)?;
         let mut separator = "\n\n".to_string();
         let mut pieces = Vec::new();
         while let Some(stream) = input.recv().await {
             let stream = stream.map_err(failed)?;
-            if stream.media_urn() == SEPARATOR {
+            let given = MediaUrn::from_string(stream.media_urn()).map_err(failed)?;
+            if given.is_equivalent(&separator_urn) {
                 separator = String::from_utf8(stream.collect_bytes().await.map_err(failed)?).map_err(failed)?;
                 continue;
             }
