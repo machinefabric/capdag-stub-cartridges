@@ -1,5 +1,6 @@
 //! A sound cartridge: it serves the published cap `join-prose`, which puts pieces
-//! of prose one after the other into one text file.
+//! of prose one after the other into one text file. It takes as long to greet as
+//! the file `greets-after-seconds` beside it says, if there is one.
 
 use capdag::{
     async_trait, identity_cap, ArgSource, Cap, CapArg, CapGroup, CapManifest, CapOutput, CapUrn, CartridgeChannel,
@@ -86,6 +87,10 @@ fn manifest() -> CapManifest {
 
 #[tokio::main]
 async fn main() {
+    let beside = std::env::current_exe().expect("where it is").with_file_name("greets-after-seconds");
+    if let Ok(seconds) = std::fs::read_to_string(beside) {
+        tokio::time::sleep(std::time::Duration::from_secs(seconds.trim().parse().expect("a number of seconds"))).await;
+    }
     let mut runtime = CartridgeRuntime::with_manifest(manifest());
     runtime.register_op_type::<Join>(JOIN);
     if let Err(e) = runtime.run().await {

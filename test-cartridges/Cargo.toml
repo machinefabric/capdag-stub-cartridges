@@ -2,7 +2,7 @@
 # whatever hosts cartridges. They are no starting points: `capdag dev new` writes none of them.
 [package]
 name = "capdag-test-cartridges"
-version = "1.270.2973"
+version = "1.271.2991"
 edition = "2021"
 license = "MIT"
 publish = false
